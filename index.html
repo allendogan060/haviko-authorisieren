@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087966">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="application-name" content="Haviko">
+  <meta name="apple-mobile-web-app-title" content="Haviko">
+  <meta name="apple-itunes-app" content="app-id=6794772408, app-argument=https://haviko.de/">
+  <title>Zugriff autorisieren | Haviko</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/haviko-icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #075f4e;
+      --forest-deep: #063c32;
+      --action: #087966;
+      --ink: #15201d;
+      --muted: #64716d;
+      --line: #d7e1de;
+      --surface: #ffffff;
+      --background: #edf2f0;
+      --danger: #b42318;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding:
+        max(22px, env(safe-area-inset-top))
+        18px
+        max(22px, env(safe-area-inset-bottom));
+      color: var(--ink);
+      background:
+        linear-gradient(145deg, rgba(8, 121, 102, 0.1), transparent 46%),
+        var(--background);
+      letter-spacing: 0;
+    }
+
+    .shell {
+      width: min(100%, 460px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 18px 4px;
+      font-size: 20px;
+      font-weight: 760;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      box-shadow: 0 5px 14px rgba(6, 60, 50, 0.18);
+    }
+
+    .panel {
+      overflow: hidden;
+      border: 1px solid rgba(7, 95, 78, 0.14);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: 0 22px 58px rgba(6, 60, 50, 0.14);
+    }
+
+    .accent {
+      height: 7px;
+      background: linear-gradient(90deg, var(--action) 0 72%, #e97938 72%);
+    }
+
+    .content {
+      padding: clamp(28px, 7vw, 42px);
+    }
+
+    .badge {
+      width: fit-content;
+      margin: 0 0 20px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      color: var(--forest);
+      background: #e2f2ed;
+      font-size: 12px;
+      font-weight: 760;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 8vw, 44px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 16px 0 28px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: grid;
+      gap: 9px;
+      color: #34413d;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      height: 54px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      background: #fbfcfc;
+      font: inherit;
+      font-size: 20px;
+      letter-spacing: 3px;
+      text-align: center;
+    }
+
+    input:focus {
+      outline: 3px solid rgba(23, 105, 170, 0.2);
+      border-color: #1769aa;
+    }
+
+    button {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 16px;
+      border: 0;
+      border-radius: 12px;
+      color: white;
+      background: var(--action);
+      font: inherit;
+      font-weight: 760;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .error {
+      margin: 12px 0 0;
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .hidden { display: none; }
+
+    .foot {
+      margin: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand">
+      <img src="./assets/haviko-app-icon.png" alt="">
+      <span>Haviko</span>
+    </div>
+
+    <section class="panel" aria-labelledby="title">
+      <div class="accent"></div>
+      <div class="content">
+        <p class="badge">Nicht öffentlich</p>
+        <h1 id="title">Zugriff autorisieren</h1>
+        <p class="lead">
+          Haviko befindet sich noch in der Entwicklung. Diese Vorschau ist ausschließlich
+          für autorisierte Funktions- und Darstellungstests bestimmt.
+        </p>
+
+        <form id="authorization-form">
+          <label for="pin">
+            Zugangs-PIN
+            <input
+              id="pin"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="8"
+              autocomplete="one-time-code"
+              required
+            >
+          </label>
+          <p class="error hidden" id="error" role="alert">Die eingegebene PIN ist nicht korrekt.</p>
+          <button id="submit" type="submit">Vorschau öffnen</button>
+        </form>
+      </div>
+    </section>
+
+    <p class="foot">
+      Bitte Zugang und PIN nicht öffentlich weitergeben. Die Freigabe gilt sieben Tage
+      auf diesem Browser und kann durch Löschen der Website-Daten entfernt werden.
+    </p>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const PIN_HASH =
+        "763f0a51a8e57db6ca611f045f3c5acc85075b79cedebf010f0d2277fb966c3e";
+      const ACCESS_COOKIE = "haviko_preview_access";
+
+      function safeDestination() {
+        const requested = new URLSearchParams(window.location.search).get("next");
+        if (!requested) return "https://haviko.de/";
+        try {
+          const target = new URL(requested);
+          const allowedHost =
+            target.hostname === "haviko.de" || target.hostname.endsWith(".haviko.de");
+          return target.protocol === "https:" && allowedHost
+            ? target.href
+            : "https://haviko.de/";
+        } catch {
+          return "https://haviko.de/";
+        }
+      }
+
+      async function sha256(value) {
+        const bytes = new TextEncoder().encode(value);
+        const digest = await crypto.subtle.digest("SHA-256", bytes);
+        return [...new Uint8Array(digest)]
+          .map((byte) => byte.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function grantAccess() {
+        document.cookie =
+          `${ACCESS_COOKIE}=granted; Max-Age=604800; Path=/; ` +
+          "Domain=.haviko.de; Secure; SameSite=Lax";
+        window.location.replace(safeDestination());
+      }
+
+      const alreadyAuthorized = document.cookie
+        .split(";")
+        .map((value) => value.trim())
+        .some((value) => value === `${ACCESS_COOKIE}=granted`);
+
+      if (alreadyAuthorized) {
+        grantAccess();
+        return;
+      }
+
+      document.getElementById("authorization-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const input = document.getElementById("pin");
+        const button = document.getElementById("submit");
+        const error = document.getElementById("error");
+        button.disabled = true;
+        error.classList.add("hidden");
+
+        if (await sha256(input.value.trim()) === PIN_HASH) {
+          grantAccess();
+          return;
+        }
+
+        input.value = "";
+        input.setAttribute("aria-invalid", "true");
+        error.classList.remove("hidden");
+        button.disabled = false;
+        input.focus();
+      });
+
+      document.getElementById("pin").focus();
+    })();
+  </script>
+</body>
+</html>

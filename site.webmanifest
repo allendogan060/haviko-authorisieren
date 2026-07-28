@@ -1,0 +1,15 @@
+{
+  "name": "Haviko Autorisierung",
+  "short_name": "Haviko",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#edf2f0",
+  "theme_color": "#087966",
+  "icons": [
+    {
+      "src": "./assets/haviko-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
