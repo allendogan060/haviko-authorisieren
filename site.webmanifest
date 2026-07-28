@@ -7,7 +7,7 @@
   "theme_color": "#087966",
   "icons": [
     {
-      "src": "./assets/haviko-icon-192.png",
+      "src": "https://login.haviko.de/assets/haviko-icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     }
