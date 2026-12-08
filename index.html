@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#087966">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-  <meta name="application-name" content="Haviko">
-  <meta name="apple-mobile-web-app-title" content="Haviko">
+  <meta name="application-name" content="haviko.">
+  <meta name="apple-mobile-web-app-title" content="haviko.">
   <meta name="apple-itunes-app" content="app-id=6794772408, app-argument=https://haviko.de/">
-  <title>Zugriff autorisieren - Haviko</title>
+  <title>Zugriff autorisieren - haviko.</title>
   <link rel="icon" type="image/png" sizes="32x32" href="https://login.haviko.de/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="https://login.haviko.de/assets/favicon-48.png">
   <link rel="icon" type="image/png" sizes="192x192" href="https://login.haviko.de/assets/haviko-icon-192.png">
@@ -191,7 +191,7 @@
     }).then(function (r) { return r.ok ? r.json() : null; }).then(function (status) {
       if (!status || !status.development_banner_enabled) return;
       var banner = document.getElementById("haviko-dev-banner");
-      document.getElementById("haviko-dev-banner-text").textContent = status.development_banner_message || "Haviko ist aktuell noch in der Entwicklung.";
+      document.getElementById("haviko-dev-banner-text").textContent = status.development_banner_message || "haviko. ist aktuell noch in der Entwicklung.";
       banner.style.display = "flex";
       document.getElementById("haviko-dev-banner-dismiss").addEventListener("click", function () {
         banner.style.display = "none";
@@ -203,7 +203,7 @@
   <main class="shell">
     <div class="brand">
       <img src="https://login.haviko.de/assets/haviko-app-icon.png" alt="">
-      <span>Haviko</span>
+      <span>haviko.</span>
     </div>
 
     <section class="panel" aria-labelledby="title">
@@ -212,7 +212,7 @@
         <p class="badge">Nicht öffentlich</p>
         <h1 id="title">Zugriff autorisieren</h1>
         <p class="lead">
-          Haviko befindet sich noch in der Entwicklung. Diese Vorschau ist ausschließlich
+          haviko. befindet sich noch in der Entwicklung. Diese Vorschau ist ausschließlich
           für autorisierte Funktions- und Darstellungstests bestimmt.
         </p>
 
